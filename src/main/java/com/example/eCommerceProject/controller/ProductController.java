@@ -51,60 +51,60 @@ public class ProductController {
 //	}
 	
 	
-	List<String> products = new ArrayList<>();
-	
-	@GetMapping("/hello")
-	public String getMsg()
-	{
-		return "Hello World..!! from me";
-	}
-	
-	@PostMapping("/products")
-	public String createProduct(@RequestBody String product)
-	{
-		products.add(product);
-		return "Product created";
-	}
-	
-	@GetMapping("/getAllProducts")
-	public List<String> getProducts()
-	{
-		return products;
-	}
-	
-	@PutMapping("/products/{id}")
-	public String updateProduct(@PathVariable int id, @RequestBody String product)
-	{
-		if(id >= 0 && id < products.size())
-		{
-			products.set(id, product);
-			return "Product Updated";
-		}
-		else
-		{
-			return "Product not Found";
-		}
-	}
-	
-	@DeleteMapping("/products")
-	public String deleteProduct(@RequestParam int id)
-	{
-		if(id >=0 && id < products.size())
-			{
-			products.remove(id);
-			return "Product Deleted";
-			}
-		else
-		{
-			return "Product not found";
-		}
-	}
-	
-	@ExceptionHandler(Exception.class)
-	public String handlerException(Exception e)
-	{
-		return "An error occured " + e.getMessage();
-	}
+//	List<String> products = new ArrayList<>();
+//	
+//	@GetMapping("/hello")
+//	public String getMsg()
+//	{
+//		return "Hello World..!! from me";
+//	}
+//	
+//	@PostMapping("/products")
+//	public String createProduct(@RequestBody String product)
+//	{
+//		products.add(product);
+//		return "Product created";
+//	}
+//	
+//	@GetMapping("/getAllProducts")
+//	public List<String> getProducts()
+//	{
+//		return products;
+//	}
+//	
+//	@PutMapping("/products/{id}")
+//	public String updateProduct(@PathVariable int id, @RequestBody String product)
+//	{
+//		if(id >= 0 && id < products.size())
+//		{
+//			products.set(id, product);
+//			return "Product Updated";
+//		}
+//		else
+//		{
+//			return "Product not Found";
+//		}
+//	}
+//	
+//	@DeleteMapping("/products")
+//	public String deleteProduct(@RequestParam int id)
+//	{
+//		if(id >=0 && id < products.size())
+//			{
+//			products.remove(id);
+//			return "Product Deleted";
+//			}
+//		else
+//		{
+//			return "Product not found";
+//		}
+//	}
+//	
+//	@ExceptionHandler(Exception.class)
+//	public String handlerException(Exception e)
+//	{
+//		return "An error occured " + e.getMessage();
+//	}
 	
 	
 }
